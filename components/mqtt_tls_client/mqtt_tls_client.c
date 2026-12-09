@@ -89,6 +89,14 @@ bool mqtt_tls_client_publish(const char *topic, const char *payload, int len, in
     return esp_mqtt_client_publish(s_client, topic, payload, len, qos, retain) >= 0;
 }
 
+bool mqtt_tls_client_subscribe(const char *topic, int qos)
+{
+    if (!s_connected || !s_client) {
+        return false;
+    }
+    return esp_mqtt_client_subscribe(s_client, topic, qos) >= 0;
+}
+
 bool mqtt_tls_client_is_connected(void)
 {
     return s_connected;

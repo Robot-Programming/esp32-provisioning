@@ -39,4 +39,9 @@ esp_err_t mqtt_tls_client_start(const mqtt_tls_client_config_t *cfg);
 // publish call failed.
 bool mqtt_tls_client_publish(const char *topic, const char *payload, int len, int qos, bool retain);
 
+// Subscribes to a topic; messages arrive via the on_message callback given to
+// mqtt_tls_client_start(). Returns false if not currently connected or if the
+// subscribe call failed. Re-subscribe from on_connected to survive reconnects.
+bool mqtt_tls_client_subscribe(const char *topic, int qos);
+
 bool mqtt_tls_client_is_connected(void);
