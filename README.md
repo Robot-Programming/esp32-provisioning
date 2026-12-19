@@ -30,13 +30,28 @@ volta che il repo ha dei tag di release (es. `version: "v1.0.0"`).
 
 ### wifi_provisioning
 
+Requires NVS to already be initialized (via `nvs_flash_init()`) before calling
+`wifi_provisioning_connect()` — it stores/reads Wi-Fi credentials in NVS but
+does not initialize it itself. Call it once near the start of `app_main()`:
+
 ```c
+#include "nvs_flash.h"
 #include "wifi_provisioning.h"
 
-wifi_provisioning_config_t cfg = {
-    .ap_ssid = "MyDevice-Setup",
-};
-wifi_provisioning_connect(&cfg); // blocks until connected
+void app_main(void)
+{
+    esp_err_t ret = nvs_flash_init();
+    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        ESP_ERROR_CHECK(nvs_flash_erase());
+        ret = nvs_flash_init();
+    }
+    ESP_ERROR_CHECK(ret);
+
+    wifi_provisioning_config_t cfg = {
+        .ap_ssid = "MyDevice-Setup",
+    };
+    wifi_provisioning_connect(&cfg); // blocks until connected
+}
 ```
 
 ### mqtt_tls_client
