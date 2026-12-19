@@ -22,6 +22,9 @@ typedef struct {
 // Wi-Fi credentials from a phone or laptop. Blocks until station mode is
 // actually connected and has an IP address; reboots the device once new
 // credentials are submitted through the portal.
+//
+// Requires nvs_flash_init() to have been called already (e.g. at the start
+// of app_main()); aborts with a clear log message if NVS isn't initialized.
 void wifi_provisioning_connect(const wifi_provisioning_config_t *cfg);
 
 // Erases any Wi-Fi credentials stored in NVS, forcing the captive portal

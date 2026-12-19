@@ -360,6 +360,12 @@ static void start_provisioning_ap(const char *ap_ssid)
 
 void wifi_provisioning_connect(const wifi_provisioning_config_t *cfg)
 {
+    nvs_stats_t nvs_stats;
+    if (nvs_get_stats(NULL, &nvs_stats) == ESP_ERR_NVS_NOT_INITIALIZED) {
+        ESP_LOGE(TAG, "NVS is not initialized. Call nvs_flash_init() in app_main() before wifi_provisioning_connect().");
+        abort();
+    }
+
     s_sta_connect_retries = cfg->sta_connect_retries > 0 ? cfg->sta_connect_retries : DEFAULT_STA_CONNECT_RETRIES;
     int timeout_ms = cfg->sta_connect_timeout_ms > 0 ? cfg->sta_connect_timeout_ms : DEFAULT_STA_CONNECT_TIMEOUT_MS;
 
